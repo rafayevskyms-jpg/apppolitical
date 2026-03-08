@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>APPOLITICAL — Art That Speaks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f0e8;
+      --red: #d63b2f;
+      --pink: #f2c4c4;
+      --dust: #c8b9a2;
+      --accent: #d63b2f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      cursor: crosshair;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,240,232,0.08);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--red); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--dust);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--red); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: -2%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 22vw, 22rem);
+      color: rgba(245,240,232,0.03);
+      letter-spacing: -0.02em;
+      pointer-events: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      max-width: 14ch;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero h1 em {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--dust);
+      max-width: 40ch;
+      line-height: 1.8;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .hero-cta:hover {
+      background: var(--white);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .hero-stamp-float {
+      position: absolute;
+      right: 4%;
+      top: 50%;
+      transform: translateY(-50%) rotate(6deg);
+      width: clamp(200px, 28vw, 380px);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(245,240,232,0.1);
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+      padding: 0.8rem 0;
+      background: var(--red);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .marquee-track span.dot {
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* PRODUCTS */
+    .products {
+      padding: 6rem 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: rgba(245,240,232,0.15);
+    }
+
+    .section-header .count {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--dust);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+      group: true;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.04);
+    }
+
+    .product-card:hover .product-overlay {
+      opacity: 1;
+    }
+
+    .product-img-wrap {
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      padding: 1rem;
+    }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(214,59,47,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .order-btn {
+      padding: 1rem 2.5rem;
+      border: 2px solid var(--white);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .order-btn:hover {
+      background: var(--white);
+      color: var(--red);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(245,240,232,0.06);
+    }
+
+    .product-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--dust);
+    }
+
+    .product-price span {
+      font-size: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.1em;
+      color: rgba(200,185,162,0.5);
+    }
+
+    /* TSHIRT SECTION */
+    .tshirt-section {
+      padding: 2rem 3rem 6rem;
+    }
+
+    .tshirt-banner {
+      background: var(--white);
+      color: var(--black);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tshirt-banner h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+
+    .tshirt-banner h3 em {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .tshirt-desc {
+      font-size: 0.72rem;
+      line-height: 1.9;
+      color: #444;
+      letter-spacing: 0.03em;
+    }
+
+    .tshirt-price-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tshirt-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--black);
+    }
+
+    .tshirt-order-btn {
+      padding: 1rem 2.5rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .tshirt-order-btn:hover {
+      background: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .tshirt-stamps {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    .tshirt-stamps img {
+      width: 120px;
+      border: 3px solid rgba(10,10,10,0.1);
+      transform: rotate(-3deg);
+      transition: transform 0.3s;
+    }
+
+    .tshirt-stamps img:nth-child(2) { transform: rotate(2deg) translateY(-10px); }
+    .tshirt-stamps img:nth-child(3) { transform: rotate(-1deg) translateY(5px); }
+
+    .tshirt-stamps img:hover { transform: rotate(0deg) scale(1.05) !important; }
+
+    /* ABOUT / MANIFESTO */
+    .manifesto {
+      padding: 6rem 3rem;
+      border-top: 1px solid rgba(245,240,232,0.08);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .manifesto-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      padding-top: 0.4rem;
+    }
+
+    .manifesto-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .manifesto-text p {
+      font-size: 0.75rem;
+      line-height: 2;
+      color: var(--dust);
+      max-width: 60ch;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem;
+      border-top: 1px solid rgba(245,240,232,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.2em;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-contact a {
+      color: var(--red);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .footer-contact a:hover { color: var(--white); }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      color: rgba(200,185,162,0.3);
+      letter-spacing: 0.1em;
+      width: 100%;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(-50%) rotate(6deg); }
+      50%       { transform: translateY(-54%) rotate(4deg); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-stamp-float { display: none; }
+      .products { padding: 4rem 1.5rem; }
+      .tshirt-section { padding: 1rem 1.5rem 4rem; }
+      .tshirt-banner { grid-template-columns: 1fr; padding: 2.5rem; }
+      .tshirt-stamps { justify-content: flex-start; }
+      .manifesto { grid-template-columns: 1fr; gap: 1.5rem; padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">APP<span>O</span>LITICAL</a>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://wa.me/8801619532084" target="_blank">Order Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">APPOLITICAL</div>
+    <p class="hero-eyebrow">★ Art That Speaks ★ Dhaka, Bangladesh</p>
+    <h1>You Cannot<br/><em>Shoot Down</em><br/>a Dream.</h1>
+    <p class="hero-sub">Wearable protest. Collectible stamps.<br/>Art made for those who refuse to be silent.</p>
+    <a href="#shop" class="hero-cta">Browse the Collection</a>
+    <img src="You_Cannot_Shoot_Down_a_Dream.png" alt="stamp" class="hero-stamp-float"/>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>APPOLITICAL</span><span class="dot">✦</span>
+      <span>ART THAT SPEAKS</span><span class="dot">✦</span>
+      <span>YOU CANNOT SHOOT DOWN A DREAM</span><span class="dot">✦</span>
+      <span>IMAN IS OUR WEAPON</span><span class="dot">✦</span>
+      <span>BAGERHAT</span><span class="dot">✦</span>
+      <span>PRINTED POSTERS</span><span class="dot">✦</span>
+      <span>STATEMENT TEES</span><span class="dot">✦</span>
+      <span>APPOLITICAL</span><span class="dot">✦</span>
+      <span>ART THAT SPEAKS</span><span class="dot">✦</span>
+      <span>YOU CANNOT SHOOT DOWN A DREAM</span><span class="dot">✦</span>
+      <span>IMAN IS OUR WEAPON</span><span class="dot">✦</span>
+      <span>BAGERHAT</span><span class="dot">✦</span>
+      <span>PRINTED POSTERS</span><span class="dot">✦</span>
+      <span>STATEMENT TEES</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="shop">
+    <div class="section-header">
+      <h2>Posters</h2>
+      <div class="line"></div>
+      <span class="count">03 Designs</span>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="You_Cannot_Shoot_Down_a_Dream.png" alt="You Cannot Shoot Down a Dream" class="product-img"/>
+        </div>
+        <div class="product-overlay">
+          <a href="https://wa.me/8801619532084?text=Hi%2C%20I%20want%20to%20order%20the%20%22You%20Cannot%20Shoot%20Down%20a%20Dream%22%20poster%20%E2%80%94%20%E2%80%98500" target="_blank" class="order-btn">Order on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <p class="product-tag">Poster Print</p>
+          <p class="product-name">You Cannot Shoot Down a Dream</p>
+          <p class="product-price">৳500 <span>/ piece</span></p>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="You_Cannot_Shoot_Down_a_Dream__2_.png" alt="Iman is Our Weapon" class="product-img"/>
+        </div>
+        <div class="product-overlay">
+          <a href="https://wa.me/8801619532084?text=Hi%2C%20I%20want%20to%20order%20the%20%22Iman%20is%20Our%20Weapon%22%20poster%20%E2%80%94%20%E2%80%98500" target="_blank" class="order-btn">Order on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <p class="product-tag">Poster Print</p>
+          <p class="product-name">Iman Is Our Weapon Against Child Killing</p>
+          <p class="product-price">৳500 <span>/ piece</span></p>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="You_Cannot_Shoot_Down_a_Dream__1_.png" alt="Bagerhat" class="product-img"/>
+        </div>
+        <div class="product-overlay">
+          <a href="https://wa.me/8801619532084?text=Hi%2C%20I%20want%20to%20order%20the%20%22Bagerhat%22%20poster%20%E2%80%94%20%E2%80%98500" target="_blank" class="order-btn">Order on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <p class="product-tag">Poster Print</p>
+          <p class="product-name">Bagerhat — বাগেরহাট</p>
+          <p class="product-price">৳500 <span>/ piece</span></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- T-SHIRTS -->
+  <section class="tshirt-section">
+    <div class="tshirt-banner">
+      <div>
+        <h3>Statement<br/><em>Tees</em><br/>& Merch</h3>
+        <div class="tshirt-price-row">
+          <span class="tshirt-price">৳500</span>
+          <a href="https://wa.me/8801619532084?text=Hi%2C%20I%20want%20to%20order%20an%20Appolitical%20T-shirt%20%E2%80%94%20%E2%80%98500" target="_blank" class="tshirt-order-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <div class="tshirt-stamps">
+          <img src="You_Cannot_Shoot_Down_a_Dream.png" alt="stamp 1"/>
+          <img src="You_Cannot_Shoot_Down_a_Dream__2_.png" alt="stamp 2"/>
+          <img src="You_Cannot_Shoot_Down_a_Dream__1_.png" alt="stamp 3"/>
+        </div>
+        <p class="tshirt-desc" style="margin-top:1.5rem;">
+          All designs are available on high-quality cotton tees.<br/>
+          Message us on WhatsApp to choose your design, size, and colour.<br/><br/>
+          <strong>Sizes:</strong> S / M / L / XL / XXL<br/>
+          <strong>Delivery:</strong> Available across Bangladesh
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="about">
+    <p class="manifesto-label">Our Manifesto</p>
+    <div class="manifesto-text">
+      <h2>"Art is the last weapon they cannot take from us."</h2>
+      <p>
+        APPOLITICAL is a Bangladeshi art label making protest posters and statement clothing for people who believe images carry power. Our stamp-art collection draws from history, resistance, and the landscapes of home — printed on walls, worn on bodies, and carried in hearts.<br/><br/>
+        Every piece is ৳500. Every order is placed directly through WhatsApp. No middlemen, no algorithms — just art and the people who need it.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">APP<span>O</span>LITICAL</div>
+    <div class="footer-contact">
+      <a href="https://wa.me/8801619532084" target="_blank">📲 WhatsApp: +880 1619 532084</a>
+    </div>
+    <p class="footer-copy">© 2025 APPOLITICAL — Art That Speaks. Dhaka, Bangladesh.</p>
+  </footer>
+
+</body>
+</html>
